@@ -8,8 +8,20 @@ An open-source AI chat assistant whose abilities come from tools (plugins), star
 2. Copy `server/.env.example` to `server/.env`; set two distinct random JWT secrets of at least 32 characters and a Cohere API key. Google sign-in is optional; configure it below.
 
    `CALENDARIFIC_API_KEY` is optional. It is only needed for the public holidays tool. The server starts without it, and that tool returns an error until the key is set (see `server/.env.example`).
+
 3. Run `docker compose up --build`.
 4. Open `http://localhost:5173`. Edits to `server/` and `client/` reload automatically.
+
+### API documentation
+
+When running QuietChat locally in development mode, interactive API documentation is available through Swagger UI.
+
+- **Swagger UI:** http://localhost:3000/api/docs
+- **OpenAPI specification:** http://localhost:3000/api/openapi.json
+
+The documentation endpoints are available only when `NODE_ENV` is not set to `production`. They return 404 in production.
+
+You can use Swagger UI to explore API endpoints, inspect request and response schemas, and authorize requests using a Bearer access token.
 
 ### Compose files
 
